@@ -2,10 +2,9 @@
 
 ## [Unreleased]
 
-## [0.1.1] - 2026-12-20
-
-- 同步版本至 v0.1.1，跟随 `docs/specification` 的审计属性变更；本包仍是骨架，尚未实现反馈与用户故事模型。
-
 ## [0.1.0] - 2026-12-20
 
 - 初始化 Python 包骨架：`quanttide_operation` 模块（领域名与版本）与测试。
+- 按 `docs/specification` v0.1.1 实现「反馈」与「用户故事」模型：`Feedback`、`Story` / `StoryBody` / `Criterion`（from_dict/to_dict）与 `Story.validate`（三段缺一不算故事、验收必须能判）。
+- 反馈与用户故事均含审计属性 `created_by`、`updated_by`、`created_at`、`updated_at`；反馈内容属性仍只有 `id`、`content`。
+- 新增规格示例解析测试与非法故事用例。
