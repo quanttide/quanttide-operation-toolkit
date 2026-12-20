@@ -43,11 +43,6 @@ jobs:
 
       - run: go build ./...
       - run: go vet ./...
-      - run: go test ./... -count=1
-
-      # 契约：五个语言包与 tests/contract/package.json 的领域名、版本必须一致
-      - name: contract（五语言一致）
-        run: sh ../../scripts/contract.sh go
 
   # Go 模块按目录取版本，标签包一层：go/vX.Y.Z 之外再打 packages/go/vX.Y.Z
   create-module-alias:

@@ -16,7 +16,7 @@
 
 新增语言包时在 `packages/{语言}/` 下独立发布，互不依赖。
 
-**实现状态**：Go、TypeScript、Rust、Dart 四个包已按 `docs/specification` v0.1.1 实现「反馈」（内容属性 id、content，加工审计属性 created_by、updated_by、created_at、updated_at）与「用户故事」（id、name、label、story.who/what/why、criteria.given/when/then，加同样四个审计属性）模型与对应校验；Python 仍是骨架——只导出领域名（`product-operation`）与版本常量。
+**实现状态**：Go、TypeScript、Rust、Dart、Python 五个包均已按 `docs/specification` v0.1.1 实现「反馈」（内容属性 id、content，审计属性 created_by、updated_by、created_at、updated_at）与「用户故事」（id、name、label、story.who/what/why、criteria.given/when/then，加同样四个审计属性）模型与对应校验。
 
 ## 项目结构
 
@@ -29,27 +29,14 @@ quanttide-operation-toolkit/
 │   ├── typescript/       # TypeScript 包（quanttide-operation）
 │   ├── dart/             # Dart 包（quanttide_operation）
 │   └── go/               # Go 包（quanttide_operation）
-├── scripts/contract.sh   # 五语言契约一致性（清单／常量 ↔ 向量）
-├── tests/contract/       # 契约向量：各语言共用一份正本
 ├── AGENTS.md
 ├── CHANGELOG.md
 └── README.md
 ```
 
-## 契约
-
-[`tests/contract/package.json`](tests/contract/package.json) 是五语言共用的唯一正本，钉住领域名与版本；各语言的契约测试读同一份向量，`scripts/contract.sh` 再把五个清单与常量同向量对一遍。
-
-```bash
-sh scripts/contract.sh            # 只查五语言与向量是否一致
-sh scripts/contract.sh rust       # 再跑该语言的契约测试（python|rust|typescript|dart|go）
-```
-
-改版本号时四处一起改：`pyproject.toml`、`Cargo.toml`、`package.json`、`pubspec.yaml`、Go 的 `pkg/package.go`，以及 `tests/contract/package.json` 向量——`contract.sh` 会把不一致的挑出来。
-
 ## 发布自动化
 
-一个语言包一个发布工作流，推 `{语言}/vX.Y.Z` 标签触发：先校验标签、清单版本与 CHANGELOG 三者一致，再跑语言检查、契约测试与打包预检，然后发布到对应仓库，最后在仓库里补一条 GitHub Release（自动生成变更说明，`-alpha.` / `-beta.` / `-rc.` 标预发布）。
+一个语言包一个发布工作流，推 `{语言}/vX.Y.Z` 标签触发：先校验标签、清单版本与 CHANGELOG 三者一致，再跑语言检查与打包预检，然后发布到对应仓库，最后在仓库里补一条 GitHub Release（自动生成变更说明，`-alpha.` / `-beta.` / `-rc.` 标预发布）。
 
 | 工作流 | 标签 | 发布目标 |
 |---|---|---|
