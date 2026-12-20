@@ -5,11 +5,20 @@ quanttide-operation — 产品运营工具箱
 """
 
 from .feedback import Feedback
+from .relation import FeedbackToStory
 from .story import Criterion, Story, StoryBody
 
-__all__ = ["DOMAIN", "__version__", "Feedback", "Story", "StoryBody", "Criterion"]
+__all__ = [
+    "DOMAIN",
+    "__version__",
+    "Feedback",
+    "FeedbackToStory",
+    "Story",
+    "StoryBody",
+    "Criterion",
+]
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 #: 领域英文名
 DOMAIN = "product-operation"

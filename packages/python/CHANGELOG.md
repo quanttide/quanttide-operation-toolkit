@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-21
+
+- 按 `docs/specification` v0.1.2 实现「反馈—用户故事关联」模型：`FeedbackToStory`（`id`、`feedback_id`、`story_id` 与四个审计属性）。多对多，关系不写进两端，同一对只连一次。
+- 规格文档迁入 `users/`，反馈与故事不再靠同名配对；同步更新模型注释里的规格路径与配对说法。
+
 ## [0.1.0] - 2026-12-20
 
 - 初始化 Python 包骨架：`quanttide_operation` 模块（领域名与版本）与测试。

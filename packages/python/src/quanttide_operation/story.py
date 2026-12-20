@@ -1,7 +1,7 @@
-"""用户故事模型，规格见 quanttide-operation/docs/specification/stories。
+"""用户故事模型，规格见 quanttide-operation/docs/specification/users/story.md。
 
 用户故事是把一条原始反馈提炼成「谁、要什么、为什么」三段，再附上能判过的
-验收条件的结构化叙述；它是加工品，不是原话，与同名反馈靠 name 配对。
+验收条件的结构化叙述；它是加工品，不是原话，与反馈经 FeedbackToStory 关联。
 """
 
 from collections.abc import Mapping
@@ -66,7 +66,7 @@ class Story:
     #: 故事的唯一标识（UUID），生成一次就不再改，名字换了它也不换。
     id: str
 
-    #: 故事的 slug，与文件名一致，同时是与同名反馈配对的键。
+    #: 故事的 slug，与文件名一致。
     name: str
 
     #: 故事名，短名词短语，用在索引与故事地图的格子里。

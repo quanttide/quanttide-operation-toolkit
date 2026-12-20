@@ -1,4 +1,4 @@
-"""反馈模型，规格见 quanttide-operation/docs/specification/feedbacks。
+"""反馈模型，规格见 quanttide-operation/docs/specification/users/feedback.md。
 
 内容属性只有 id 与 content 两个——内容每多一个键，就多一处可以背离原话的地方。
 四个审计属性只记谁在什么时候动过，不进内容。

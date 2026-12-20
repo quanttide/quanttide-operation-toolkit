@@ -1,8 +1,8 @@
 import json
 
-from quanttide_operation import Criterion, Feedback, Story, StoryBody
+from quanttide_operation import Criterion, Feedback, FeedbackToStory, Story, StoryBody
 
-# 取自规格 docs/specification/feedbacks 的示例。
+# 取自规格 docs/specification/users/feedback.md 的示例。
 FEEDBACK_EXAMPLE = """{
   "id": "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8",
   "content": "在没有这个平台之前，我改动课程比较慢，也不知道要改成什么结构。有了这个平台之后，我就可以直接遵守这个平台的规则就可以了。而且有什么想法立刻就可以去改，不用担心会有误解。AI 也能够很好地学习和利用这个结构。",
@@ -12,7 +12,7 @@ FEEDBACK_EXAMPLE = """{
   "updated_at": "2026-12-20T18:45:00+08:00"
 }"""
 
-# 取自规格 docs/specification/stories 的示例。
+# 取自规格 docs/specification/users/story.md 的示例。
 STORY_EXAMPLE = """{
   "id": "81f857d4-99df-46c4-977f-16c6e4e0a20f",
   "name": "new-course-diagnosis",
@@ -33,6 +33,17 @@ STORY_EXAMPLE = """{
   "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
   "created_at": "2026-12-20T17:05:00+08:00",
   "updated_at": "2026-12-20T18:40:00+08:00"
+}"""
+
+# 取自规格 docs/specification/users/relation.md 的示例。
+RELATION_EXAMPLE = """{
+  "id": "7d1c8a52-5c3f-4b1e-9a0d-2f6e3b9c4d10",
+  "feedback_id": "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8",
+  "story_id": "81f857d4-99df-46c4-977f-16c6e4e0a20f",
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T18:50:00+08:00",
+  "updated_at": "2026-12-20T18:50:00+08:00"
 }"""
 
 BODY = StoryBody(who="课程负责人", what="诊断断层", why="省去蓝图")
@@ -96,3 +107,24 @@ def test_story_validate_rejects():
     assert make_story(criteria=[]).validate() is not None
     assert make_story(criteria=[Criterion(given="", then="报出断层")]).validate() is not None
     assert make_story(criteria=[Criterion(given="已有旧课", then="")]).validate() is not None
+
+
+def test_relation_from_spec_example():
+    rel = FeedbackToStory.from_dict(json.loads(RELATION_EXAMPLE))
+    assert rel.id == "7d1c8a52-5c3f-4b1e-9a0d-2f6e3b9c4d10"
+    assert rel.feedback_id == "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8"
+    assert rel.story_id == "81f857d4-99df-46c4-977f-16c6e4e0a20f"
+    assert rel.created_at == "2026-12-20T18:50:00+08:00"
+
+
+def test_relation_connects_two_ends_with_audit():
+    rel = FeedbackToStory.from_dict(json.loads(RELATION_EXAMPLE))
+    assert set(rel.to_dict()) == {
+        "id",
+        "feedback_id",
+        "story_id",
+        "created_by",
+        "updated_by",
+        "created_at",
+        "updated_at",
+    }
