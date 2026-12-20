@@ -6,7 +6,7 @@
 
 ```yaml
 dependencies:
-  quanttide_operation: ^0.1.1
+  quanttide_operation: ^0.1.2
 ```
 
 ## 使用
@@ -19,7 +19,7 @@ void main() {
 }
 ```
 
-反馈与用户故事按 `docs/specification` 建模，JSON 键与规格一致：
+反馈与用户故事按 `docs/specification` 建模，JSON 键与规格一致；两者多对多，用 `FeedbackToStory`（`id`、`feedback_id`、`story_id` 与四个审计属性）表示关联：
 
 ```dart
 final story = Story.fromJson(jsonDecode(raw) as Map<String, dynamic>);

@@ -4,10 +4,11 @@
 library;
 
 export 'src/feedback.dart';
+export 'src/relation.dart';
 export 'src/story.dart';
 
 /// 领域英文名。
 const String domain = 'product-operation';
 
 /// 包版本（与 pubspec.yaml 保持一致）。
-const String version = '0.1.1';
+const String version = '0.1.2';

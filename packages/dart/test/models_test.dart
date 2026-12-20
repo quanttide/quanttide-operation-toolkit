@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:quanttide_operation/quanttide_operation.dart';
 import 'package:test/test.dart';
 
-// 取自规格 docs/specification/feedbacks 的示例。
+// 取自规格 docs/specification/users/feedback.md 的示例。
 const _feedbackExample = '''
 {
   "id": "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8",
@@ -15,7 +15,7 @@ const _feedbackExample = '''
 }
 ''';
 
-// 取自规格 docs/specification/stories 的示例。
+// 取自规格 docs/specification/users/story.md 的示例。
 const _storyExample = '''
 {
   "id": "81f857d4-99df-46c4-977f-16c6e4e0a20f",
@@ -37,6 +37,19 @@ const _storyExample = '''
   "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
   "created_at": "2026-12-20T17:05:00+08:00",
   "updated_at": "2026-12-20T18:40:00+08:00"
+}
+''';
+
+// 取自规格 docs/specification/users/relation.md 的示例。
+const _relationExample = '''
+{
+  "id": "7d1c8a52-5c3f-4b1e-9a0d-2f6e3b9c4d10",
+  "feedback_id": "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8",
+  "story_id": "81f857d4-99df-46c4-977f-16c6e4e0a20f",
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T18:50:00+08:00",
+  "updated_at": "2026-12-20T18:50:00+08:00"
 }
 ''';
 
@@ -133,6 +146,33 @@ void main() {
         criteria: const [Criterion(given: '已有旧课', then: '')],
       ).validate(),
       isNotNull,
+    );
+  });
+
+  test('关联：规格示例解析', () {
+    final rel = FeedbackToStory.fromJson(
+      jsonDecode(_relationExample) as Map<String, dynamic>,
+    );
+    expect(rel.feedbackId, '3625a3c5-c54c-40ad-af9f-501a3f8b2dd8');
+    expect(rel.storyId, '81f857d4-99df-46c4-977f-16c6e4e0a20f');
+    expect(rel.createdAt, '2026-12-20T18:50:00+08:00');
+  });
+
+  test('关联：只含两端引用与四个审计键', () {
+    final rel = FeedbackToStory.fromJson(
+      jsonDecode(_relationExample) as Map<String, dynamic>,
+    );
+    expect(
+      rel.toJson().keys.toSet(),
+      equals({
+        'id',
+        'feedback_id',
+        'story_id',
+        'created_by',
+        'updated_by',
+        'created_at',
+        'updated_at',
+      }),
     );
   });
 }
