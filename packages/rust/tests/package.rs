@@ -2,7 +2,7 @@ use quanttide_operation::{DOMAIN, VERSION};
 
 #[test]
 fn version_matches_manifest() {
-    assert_eq!(VERSION, "0.1.1");
+    assert_eq!(VERSION, "0.1.2");
 }
 
 #[test]

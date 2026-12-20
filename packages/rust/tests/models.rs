@@ -1,6 +1,6 @@
-use quanttide_operation::{Criterion, Feedback, Story, StoryBody};
+use quanttide_operation::{Criterion, Feedback, FeedbackToStory, Story, StoryBody};
 
-// 取自规格 docs/specification/feedbacks 的示例。
+// 取自规格 docs/specification/users/feedback.md 的示例。
 const FEEDBACK_EXAMPLE: &str = r#"{
   "id": "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8",
   "content": "在没有这个平台之前，我改动课程比较慢，也不知道要改成什么结构。有了这个平台之后，我就可以直接遵守这个平台的规则就可以了。而且有什么想法立刻就可以去改，不用担心会有误解。AI 也能够很好地学习和利用这个结构。",
@@ -10,7 +10,7 @@ const FEEDBACK_EXAMPLE: &str = r#"{
   "updated_at": "2026-12-20T18:45:00+08:00"
 }"#;
 
-// 取自规格 docs/specification/stories 的示例。
+// 取自规格 docs/specification/users/story.md 的示例。
 const STORY_EXAMPLE: &str = r#"{
   "id": "81f857d4-99df-46c4-977f-16c6e4e0a20f",
   "name": "new-course-diagnosis",
@@ -31,6 +31,17 @@ const STORY_EXAMPLE: &str = r#"{
   "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
   "created_at": "2026-12-20T17:05:00+08:00",
   "updated_at": "2026-12-20T18:40:00+08:00"
+}"#;
+
+// 取自规格 docs/specification/users/relation.md 的示例。
+const RELATION_EXAMPLE: &str = r#"{
+  "id": "7d1c8a52-5c3f-4b1e-9a0d-2f6e3b9c4d10",
+  "feedback_id": "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8",
+  "story_id": "81f857d4-99df-46c4-977f-16c6e4e0a20f",
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T18:50:00+08:00",
+  "updated_at": "2026-12-20T18:50:00+08:00"
 }"#;
 
 fn body() -> StoryBody {
@@ -143,4 +154,36 @@ fn story_validate_rejects() {
     let mut missing_then = make_story();
     missing_then.criteria[0].then.clear();
     assert!(missing_then.validate().is_err());
+}
+
+#[test]
+fn feedback_to_story_from_spec_example() {
+    let rel: FeedbackToStory = serde_json::from_str(RELATION_EXAMPLE).expect("关联示例应能解析");
+    assert_eq!(rel.id, "7d1c8a52-5c3f-4b1e-9a0d-2f6e3b9c4d10");
+    assert_eq!(rel.feedback_id, "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8");
+    assert_eq!(rel.story_id, "81f857d4-99df-46c4-977f-16c6e4e0a20f");
+    assert_eq!(rel.created_at, "2026-12-20T18:50:00+08:00");
+    assert!(!rel.updated_by.is_empty());
+    assert!(!rel.updated_at.is_empty());
+}
+
+// 关联只有两端引用与四个审计键，不复制原话或提炼结果。
+#[test]
+fn feedback_to_story_shape() {
+    let rel: FeedbackToStory = serde_json::from_str(RELATION_EXAMPLE).expect("关联示例应能解析");
+    let value = serde_json::to_value(&rel).expect("序列化应成功");
+    let object = value.as_object().expect("关联应序列化为对象");
+
+    assert_eq!(object.len(), 7, "关联应有两端引用 + 4 个审计属性");
+    for key in [
+        "id",
+        "feedback_id",
+        "story_id",
+        "created_by",
+        "updated_by",
+        "created_at",
+        "updated_at",
+    ] {
+        assert!(object.contains_key(key), "缺键 {key}");
+    }
 }

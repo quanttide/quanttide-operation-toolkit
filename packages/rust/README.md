@@ -8,7 +8,7 @@
 
 ```toml
 [dependencies]
-quanttide-operation = "0.1.1"
+quanttide-operation = "0.1.2"
 ```
 
 ## 使用
@@ -19,7 +19,7 @@ use quanttide_operation::{DOMAIN, VERSION};
 println!("{DOMAIN} v{VERSION}");
 ```
 
-反馈与用户故事按 `docs/specification` 建模，JSON 键与规格一致：
+反馈与用户故事按 `docs/specification` 建模，JSON 键与规格一致；两者多对多，用 `FeedbackToStory`（`id`、`feedback_id`、`story_id` 与四个审计属性）表示关联：
 
 ```rust
 use quanttide_operation::Story;

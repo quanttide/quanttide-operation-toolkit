@@ -3,9 +3,11 @@
 //! 产品运营领域 Rust 语言工具包。
 
 pub mod feedback;
+pub mod relation;
 pub mod story;
 
 pub use feedback::Feedback;
+pub use relation::FeedbackToStory;
 pub use story::{Criterion, Story, StoryBody};
 
 /// 领域英文名
