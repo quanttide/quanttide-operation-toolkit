@@ -3,6 +3,8 @@ name = "quanttide-operation"
 version = "0.1.1"
 description = "产品运营工具箱（Python 包）：产品运营领域的共享能力"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "Guo Zhang", email = "zhangguo@quanttide.com" }
 ]
