@@ -16,7 +16,7 @@
 
 新增语言包时在 `packages/{语言}/` 下独立发布，互不依赖。
 
-**实现状态**：Go、TypeScript、Rust、Dart、Python 五个包均已按 `docs/specification` v0.1.1 实现「反馈」（内容属性 id、content，审计属性 created_by、updated_by、created_at、updated_at）与「用户故事」（id、name、label、story.who/what/why、criteria.given/when/then，加同样四个审计属性）模型与对应校验。
+**实现状态**：Go、TypeScript、Rust、Dart、Python 五个包均已按 `docs/specification` v0.1.2 实现「反馈」（内容属性 id、content，审计属性 created_by、updated_by、created_at、updated_at）、「用户故事」（id、name、label、story.who/what/why、criteria.given/when/then，加同样四个审计属性）与「反馈—用户故事关联」（`FeedbackToStory`：id、feedback_id、story_id，加同样四个审计属性；多对多，关系不写进两端）模型与对应校验。
 
 ## 项目结构
 

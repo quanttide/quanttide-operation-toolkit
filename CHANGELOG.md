@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- 按 `docs/specification` v0.1.2 为五个语言包增加「反馈—用户故事关联」模型 `FeedbackToStory`（`id`、`feedback_id`、`story_id` 与四个审计属性），多对多、关系不写进两端。
+- 规格文档迁入 `users/`，反馈与故事不再靠同名配对；各包模型注释的规格路径与配对说法同步更新。
+- 发布 `python/v0.1.1`、`go/v0.1.2`、`rust/v0.1.2`、`typescript/v0.1.2`、`dart/v0.1.2`（只递增 patch）。
+
 ## [0.1.0] - 2026-12-20
 
 - 初始化标准库仓库：Python、Rust、TypeScript、Dart、Go 五个语言包骨架（领域名与版本常量 + 冒烟测试）。
