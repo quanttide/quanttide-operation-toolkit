@@ -5,7 +5,7 @@
 ## 安装
 
 ```bash
-go get github.com/quanttide/quanttide-operation-toolkit/packages/go@v0.0.0
+go get github.com/quanttide/quanttide-operation-toolkit/packages/go@v0.1.0
 ```
 
 ## 使用
@@ -14,7 +14,19 @@ go get github.com/quanttide/quanttide-operation-toolkit/packages/go@v0.0.0
 import quanttide_operation "github.com/quanttide/quanttide-operation-toolkit/packages/go/pkg"
 
 fmt.Println(quanttide_operation.Domain, quanttide_operation.Version)
+
+// 反馈与用户故事按 quanttide-operation 的规格（docs/specification）建模，JSON 键与规格一致。
+var story quanttide_operation.Story
+if err := json.Unmarshal(raw, &story); err != nil {
+	log.Fatal(err)
+}
+if err := story.Validate(); err != nil {
+	log.Fatal(err)
+}
 ```
+
+- `Feedback`（反馈）：`id`、`content`，存原话，不设加工属性。
+- `Story`（用户故事）：`id`、`name`、`label`、`story.{who,what,why}`、`criteria[{given,when,then}]`；`Validate` 判「三段缺一不算故事」「验收必须能判」（至少一条验收，每条要有 `given` 与 `then`，`when` 可省）。
 
 ## 开发
 

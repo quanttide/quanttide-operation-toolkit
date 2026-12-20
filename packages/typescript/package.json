@@ -1,6 +1,6 @@
 {
   "name": "quanttide-operation",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "产品运营工具箱 TypeScript 包：产品运营领域的共享能力",
   "license": "CC-BY-4.0",
   "type": "module",

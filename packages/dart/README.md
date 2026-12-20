@@ -6,7 +6,7 @@
 
 ```yaml
 dependencies:
-  quanttide_operation: ^0.0.0
+  quanttide_operation: ^0.1.0
 ```
 
 ## 使用

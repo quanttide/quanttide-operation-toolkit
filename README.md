@@ -16,7 +16,7 @@
 
 新增语言包时在 `packages/{语言}/` 下独立发布，互不依赖。
 
-**实现状态**：五个包目前都是骨架——只导出领域名（`product-operation`）与版本常量；领域模型就绪后按子领域补。
+**实现状态**：Go 包已按 `docs/specification` 实现「反馈」（id、content）与「用户故事」（id、name、label、story.who/what/why、criteria.given/when/then）模型及 `Story.Validate` 校验；其余四个语言包仍是骨架——只导出领域名（`product-operation`）与版本常量。
 
 ## 项目结构
 
@@ -45,7 +45,7 @@ sh scripts/contract.sh            # 只查五语言与向量是否一致
 sh scripts/contract.sh rust       # 再跑该语言的契约测试（python|rust|typescript|dart|go）
 ```
 
-改版本号时四处一起改：`pyproject.toml`、`Cargo.toml`、`package.json`、`pubspec.yaml`，以及 Go 的 `pkg/package.go`——`contract.sh` 会把不一致的挑出来。
+改版本号时四处一起改：`pyproject.toml`、`Cargo.toml`、`package.json`、`pubspec.yaml`、Go 的 `pkg/package.go`，以及 `tests/contract/package.json` 向量——`contract.sh` 会把不一致的挑出来。
 
 ## 发布自动化
 

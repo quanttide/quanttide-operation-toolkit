@@ -8,7 +8,7 @@
 
 ```toml
 [dependencies]
-quanttide-operation = "0.0.0"
+quanttide-operation = "0.1.0"
 ```
 
 ## 使用
