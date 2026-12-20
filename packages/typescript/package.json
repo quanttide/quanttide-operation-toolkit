@@ -2,7 +2,7 @@
   "name": "quanttide-operation",
   "version": "0.1.2",
   "description": "产品运营工具箱 TypeScript 包：产品运营领域的共享能力",
-  "license": "CC-BY-4.0",
+  "license": "Apache-2.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
