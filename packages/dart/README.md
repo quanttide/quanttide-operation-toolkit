@@ -19,6 +19,14 @@ void main() {
 }
 ```
 
+反馈与用户故事按 `docs/specification` 建模，JSON 键与规格一致：
+
+```dart
+final story = Story.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+// 通过返回 null，否则返回中文原因
+print(story.validate());
+```
+
 ## 开发
 
 ```bash

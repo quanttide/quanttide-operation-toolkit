@@ -13,5 +13,8 @@ categories = ["development-tools"]
 name = "quanttide_operation"
 path = "src/lib.rs"
 
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
 [dev-dependencies]
 serde_json = "1"

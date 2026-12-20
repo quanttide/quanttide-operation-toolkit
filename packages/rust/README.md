@@ -19,6 +19,16 @@ use quanttide_operation::{DOMAIN, VERSION};
 println!("{DOMAIN} v{VERSION}");
 ```
 
+反馈与用户故事按 `docs/specification` 建模，JSON 键与规格一致：
+
+```rust
+use quanttide_operation::Story;
+
+let story: Story = serde_json::from_str(raw)?;
+// 通过返回 Ok，否则返回中文原因
+story.validate()?;
+```
+
 ## 测试
 
 ```bash

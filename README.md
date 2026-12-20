@@ -16,7 +16,7 @@
 
 新增语言包时在 `packages/{语言}/` 下独立发布，互不依赖。
 
-**实现状态**：Go 包已按 `docs/specification` 实现「反馈」（id、content）与「用户故事」（id、name、label、story.who/what/why、criteria.given/when/then）模型及 `Story.Validate` 校验；其余四个语言包仍是骨架——只导出领域名（`product-operation`）与版本常量。
+**实现状态**：Go、TypeScript、Rust、Dart 四个包已按 `docs/specification` 实现「反馈」（id、content）与「用户故事」（id、name、label、story.who/what/why、criteria.given/when/then）模型与对应校验；Python 仍是骨架——只导出领域名（`product-operation`）与版本常量。
 
 ## 项目结构
 

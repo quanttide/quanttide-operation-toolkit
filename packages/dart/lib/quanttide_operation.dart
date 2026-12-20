@@ -1,7 +1,10 @@
 /// 产品运营工具箱 Dart 包。
 ///
-/// 产品运营领域的共享能力；领域模型就绪后在此按子领域分文件导出。
+/// 产品运营领域的共享能力；领域模型按子领域分文件导出。
 library;
+
+export 'src/feedback.dart';
+export 'src/story.dart';
 
 /// 领域英文名。
 const String domain = 'product-operation';

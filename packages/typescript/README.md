@@ -16,6 +16,16 @@ import { DOMAIN, VERSION } from "quanttide-operation";
 console.log(`${DOMAIN} v${VERSION}`);
 ```
 
+反馈与用户故事按 `docs/specification` 建模，JSON 键与规格一致：
+
+```ts
+import { validateStory, type Story } from "quanttide-operation";
+
+const story: Story = /* 解析自规格示例的 JSON */;
+// 通过返回 null，否则返回中文原因
+const error = validateStory(story);
+```
+
 ## 开发
 
 ```bash
