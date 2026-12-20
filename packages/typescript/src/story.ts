@@ -45,6 +45,18 @@ export interface Story {
 
   /** 验收条件，一条一个场景。 */
   criteria: Criterion[];
+
+  /** 建档的人（用户 UUID），由系统写入。 */
+  created_by: string;
+
+  /** 最后一次改动的人（用户 UUID），由系统写入。 */
+  updated_by: string;
+
+  /** 建档时间（ISO 8601 日期时间，带时区偏移），由系统写入。 */
+  created_at: string;
+
+  /** 最后一次改动时间（ISO 8601 日期时间，带时区偏移），由系统写入。 */
+  updated_at: string;
 }
 
 /**

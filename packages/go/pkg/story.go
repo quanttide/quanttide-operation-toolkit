@@ -22,6 +22,18 @@ type Story struct {
 
 	// Criteria 验收条件，一条一个场景。
 	Criteria []Criterion `json:"criteria"`
+
+	// CreatedBy 建档的人（用户 UUID），由系统写入。
+	CreatedBy string `json:"created_by"`
+
+	// UpdatedBy 最后一次改动的人（用户 UUID），由系统写入。
+	UpdatedBy string `json:"updated_by"`
+
+	// CreatedAt 建档时间（ISO 8601 日期时间，带时区偏移），由系统写入。
+	CreatedAt string `json:"created_at"`
+
+	// UpdatedAt 最后一次改动时间（ISO 8601 日期时间，带时区偏移），由系统写入。
+	UpdatedAt string `json:"updated_at"`
 }
 
 // StoryBody 三段式对象，缺一不算故事。

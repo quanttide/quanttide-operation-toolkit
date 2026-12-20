@@ -4,7 +4,8 @@ package quanttide_operation
 
 // Feedback 反馈：创始人对一处软件体验的原始判断，未经加工。
 //
-// 只有 id 与 content 两个属性——每多一个键，就多一处可以背离原话的地方。
+// 内容属性只有 id 与 content 两个——内容每多一个键，就多一处可以背离原话的地方。
+// 四个审计属性只记谁在什么时候动过，不进内容。
 // 加工发生在故事侧：反馈侧只存原话，不做整理、不做归类、不做摘要。
 // 一条反馈对一条故事，靠同名（故事的 name）配对。
 type Feedback struct {
@@ -13,4 +14,16 @@ type Feedback struct {
 
 	// Content 原话本身，一字不改；多句原话之间用空行分隔，顺序保持原样。
 	Content string `json:"content"`
+
+	// CreatedBy 建档的人（用户 UUID），由系统写入。
+	CreatedBy string `json:"created_by"`
+
+	// UpdatedBy 最后一次改动的人（用户 UUID），由系统写入。
+	UpdatedBy string `json:"updated_by"`
+
+	// CreatedAt 建档时间（ISO 8601 日期时间，带时区偏移），由系统写入。
+	CreatedAt string `json:"created_at"`
+
+	// UpdatedAt 最后一次改动时间（ISO 8601 日期时间，带时区偏移），由系统写入。
+	UpdatedAt string `json:"updated_at"`
 }

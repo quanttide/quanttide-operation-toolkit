@@ -10,4 +10,4 @@ export 'src/story.dart';
 const String domain = 'product-operation';
 
 /// 包版本（与 pubspec.yaml 保持一致）。
-const String version = '0.1.0';
+const String version = '0.1.1';

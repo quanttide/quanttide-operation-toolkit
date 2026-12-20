@@ -1,6 +1,6 @@
 [package]
 name = "quanttide-operation"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "产品运营领域 Rust 语言工具包"
 license = "CC-BY-4.0"

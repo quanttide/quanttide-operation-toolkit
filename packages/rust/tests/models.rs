@@ -3,7 +3,11 @@ use quanttide_operation::{Criterion, Feedback, Story, StoryBody};
 // 取自规格 docs/specification/feedbacks 的示例。
 const FEEDBACK_EXAMPLE: &str = r#"{
   "id": "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8",
-  "content": "在没有这个平台之前，我改动课程比较慢，也不知道要改成什么结构。有了这个平台之后，我就可以直接遵守这个平台的规则就可以了。而且有什么想法立刻就可以去改，不用担心会有误解。AI 也能够很好地学习和利用这个结构。"
+  "content": "在没有这个平台之前，我改动课程比较慢，也不知道要改成什么结构。有了这个平台之后，我就可以直接遵守这个平台的规则就可以了。而且有什么想法立刻就可以去改，不用担心会有误解。AI 也能够很好地学习和利用这个结构。",
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T17:12:00+08:00",
+  "updated_at": "2026-12-20T18:45:00+08:00"
 }"#;
 
 // 取自规格 docs/specification/stories 的示例。
@@ -22,7 +26,11 @@ const STORY_EXAMPLE: &str = r#"{
       "when": "我说要上线软件工程课、还没想好衔接",
       "then": "报出软件工程课与「AI 编程」或「生产实习」之间至少一处衔接断层，断层指某个软件工程规范概念在旧课没教、新课也没接上"
     }
-  ]
+  ],
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T17:05:00+08:00",
+  "updated_at": "2026-12-20T18:40:00+08:00"
 }"#;
 
 fn body() -> StoryBody {
@@ -48,6 +56,10 @@ fn make_story() -> Story {
         label: "label".into(),
         story: body(),
         criteria: vec![criterion()],
+        created_by: "f6a427c9-3590-4908-a7ae-16070646634a".into(),
+        updated_by: "f6a427c9-3590-4908-a7ae-16070646634a".into(),
+        created_at: "2026-12-20T17:05:00+08:00".into(),
+        updated_at: "2026-12-20T18:40:00+08:00".into(),
     }
 }
 
@@ -56,6 +68,30 @@ fn feedback_from_spec_example() {
     let f: Feedback = serde_json::from_str(FEEDBACK_EXAMPLE).expect("反馈示例应能解析");
     assert_eq!(f.id, "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8");
     assert!(!f.content.is_empty());
+    assert_eq!(f.created_by, "f6a427c9-3590-4908-a7ae-16070646634a");
+    assert_eq!(f.created_at, "2026-12-20T17:12:00+08:00");
+    assert!(!f.updated_by.is_empty());
+    assert!(!f.updated_at.is_empty());
+}
+
+// 内容属性只有 id、content 两个；审计四键只记谁在什么时候动过，不进内容。
+#[test]
+fn feedback_has_two_content_attributes() {
+    let f: Feedback = serde_json::from_str(FEEDBACK_EXAMPLE).expect("反馈示例应能解析");
+    let value = serde_json::to_value(&f).expect("序列化应成功");
+    let object = value.as_object().expect("反馈应序列化为对象");
+
+    assert_eq!(object.len(), 6, "反馈应有 2 个内容属性 + 4 个审计属性");
+    for key in [
+        "id",
+        "content",
+        "created_by",
+        "updated_by",
+        "created_at",
+        "updated_at",
+    ] {
+        assert!(object.contains_key(key), "缺键 {key}");
+    }
 }
 
 #[test]
@@ -64,6 +100,10 @@ fn story_from_spec_example_validates() {
     assert_eq!(s.name, "new-course-diagnosis");
     assert_eq!(s.criteria.len(), 1);
     assert!(s.criteria[0].when.is_some());
+    assert_eq!(s.created_by, "f6a427c9-3590-4908-a7ae-16070646634a");
+    assert_eq!(s.created_at, "2026-12-20T17:05:00+08:00");
+    assert!(!s.updated_by.is_empty());
+    assert!(!s.updated_at.is_empty());
     assert!(s.validate().is_ok());
 }
 

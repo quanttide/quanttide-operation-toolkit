@@ -66,6 +66,10 @@ class Story {
     required this.label,
     required this.story,
     required this.criteria,
+    required this.createdBy,
+    required this.updatedBy,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   /// 故事的唯一标识（UUID），生成一次就不再改，名字换了它也不换。
@@ -83,6 +87,18 @@ class Story {
   /// 验收条件，一条一个场景。
   final List<Criterion> criteria;
 
+  /// 建档的人（用户 UUID），由系统写入。
+  final String createdBy;
+
+  /// 最后一次改动的人（用户 UUID），由系统写入。
+  final String updatedBy;
+
+  /// 建档时间（ISO 8601 日期时间，带时区偏移），由系统写入。
+  final String createdAt;
+
+  /// 最后一次改动时间（ISO 8601 日期时间，带时区偏移），由系统写入。
+  final String updatedAt;
+
   /// 从 JSON 解析。
   factory Story.fromJson(Map<String, dynamic> json) => Story(
     id: json['id'] as String,
@@ -92,6 +108,10 @@ class Story {
     criteria: (json['criteria'] as List<dynamic>)
         .map((e) => Criterion.fromJson(e as Map<String, dynamic>))
         .toList(),
+    createdBy: json['created_by'] as String,
+    updatedBy: json['updated_by'] as String,
+    createdAt: json['created_at'] as String,
+    updatedAt: json['updated_at'] as String,
   );
 
   /// 序列化为 JSON。
@@ -101,6 +121,10 @@ class Story {
     'label': label,
     'story': story.toJson(),
     'criteria': criteria.map((c) => c.toJson()).toList(),
+    'created_by': createdBy,
+    'updated_by': updatedBy,
+    'created_at': createdAt,
+    'updated_at': updatedAt,
   };
 
   /// 按规格判一条故事是否成立。

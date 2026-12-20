@@ -18,7 +18,11 @@ const storyExample = `{
       "when": "我说要上线软件工程课、还没想好衔接",
       "then": "报出软件工程课与「AI 编程」或「生产实习」之间至少一处衔接断层，断层指某个软件工程规范概念在旧课没教、新课也没接上"
     }
-  ]
+  ],
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T17:05:00+08:00",
+  "updated_at": "2026-12-20T18:40:00+08:00"
 }`;
 
 const body = { who: "课程负责人", what: "诊断断层", why: "省去蓝图" };
@@ -30,6 +34,10 @@ function makeStory(overrides: Partial<Story> = {}): Story {
     label: "label",
     story: { ...body },
     criteria: [{ given: "已有旧课", then: "报出断层" }],
+    created_by: "f6a427c9-3590-4908-a7ae-16070646634a",
+    updated_by: "f6a427c9-3590-4908-a7ae-16070646634a",
+    created_at: "2026-12-20T17:05:00+08:00",
+    updated_at: "2026-12-20T18:40:00+08:00",
     ...overrides,
   };
 }
@@ -40,6 +48,8 @@ describe("用户故事", () => {
     expect(s.name).toBe("new-course-diagnosis");
     expect(s.criteria).toHaveLength(1);
     expect(s.criteria[0].when).toBeDefined();
+    expect(s.created_by).toBe("f6a427c9-3590-4908-a7ae-16070646634a");
+    expect(s.created_at).toBe("2026-12-20T17:05:00+08:00");
     expect(validateStory(s)).toBeNull();
   });
 

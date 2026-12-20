@@ -7,7 +7,11 @@ import 'package:test/test.dart';
 const _feedbackExample = '''
 {
   "id": "3625a3c5-c54c-40ad-af9f-501a3f8b2dd8",
-  "content": "在没有这个平台之前，我改动课程比较慢，也不知道要改成什么结构。有了这个平台之后，我就可以直接遵守这个平台的规则就可以了。而且有什么想法立刻就可以去改，不用担心会有误解。AI 也能够很好地学习和利用这个结构。"
+  "content": "在没有这个平台之前，我改动课程比较慢，也不知道要改成什么结构。有了这个平台之后，我就可以直接遵守这个平台的规则就可以了。而且有什么想法立刻就可以去改，不用担心会有误解。AI 也能够很好地学习和利用这个结构。",
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T17:12:00+08:00",
+  "updated_at": "2026-12-20T18:45:00+08:00"
 }
 ''';
 
@@ -28,7 +32,11 @@ const _storyExample = '''
       "when": "我说要上线软件工程课、还没想好衔接",
       "then": "报出软件工程课与「AI 编程」或「生产实习」之间至少一处衔接断层，断层指某个软件工程规范概念在旧课没教、新课也没接上"
     }
-  ]
+  ],
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T17:05:00+08:00",
+  "updated_at": "2026-12-20T18:40:00+08:00"
 }
 ''';
 
@@ -40,6 +48,10 @@ Story _makeStory({StoryBody story = _body, List<Criterion>? criteria}) => Story(
   label: 'label',
   story: story,
   criteria: criteria ?? const [Criterion(given: '已有旧课', then: '报出断层')],
+  createdBy: 'f6a427c9-3590-4908-a7ae-16070646634a',
+  updatedBy: 'f6a427c9-3590-4908-a7ae-16070646634a',
+  createdAt: '2026-12-20T17:05:00+08:00',
+  updatedAt: '2026-12-20T18:40:00+08:00',
 );
 
 void main() {
@@ -49,13 +61,25 @@ void main() {
     );
     expect(f.id, '3625a3c5-c54c-40ad-af9f-501a3f8b2dd8');
     expect(f.content, isNotEmpty);
+    expect(f.createdBy, 'f6a427c9-3590-4908-a7ae-16070646634a');
+    expect(f.createdAt, '2026-12-20T17:12:00+08:00');
   });
 
-  test('反馈：只有 id、content 两个属性', () {
+  test('反馈：内容属性只有 id、content 两个，另有四个审计键', () {
     final f = Feedback.fromJson(
       jsonDecode(_feedbackExample) as Map<String, dynamic>,
     );
-    expect(f.toJson().keys.toSet(), equals({'id', 'content'}));
+    expect(
+      f.toJson().keys.toSet(),
+      equals({
+        'id',
+        'content',
+        'created_by',
+        'updated_by',
+        'created_at',
+        'updated_at',
+      }),
+    );
   });
 
   test('故事：规格示例判得过', () {
@@ -63,6 +87,8 @@ void main() {
     expect(s.name, 'new-course-diagnosis');
     expect(s.criteria.length, 1);
     expect(s.criteria.first.when, isNotNull);
+    expect(s.createdBy, 'f6a427c9-3590-4908-a7ae-16070646634a');
+    expect(s.createdAt, '2026-12-20T17:05:00+08:00');
     expect(s.validate(), isNull);
   });
 

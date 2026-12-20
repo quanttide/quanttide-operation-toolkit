@@ -22,6 +22,18 @@ pub struct Story {
 
     /// 验收条件，一条一个场景。
     pub criteria: Vec<Criterion>,
+
+    /// 建档的人（用户 UUID），由系统写入。
+    pub created_by: String,
+
+    /// 最后一次改动的人（用户 UUID），由系统写入。
+    pub updated_by: String,
+
+    /// 建档时间（ISO 8601 日期时间，带时区偏移），由系统写入。
+    pub created_at: String,
+
+    /// 最后一次改动时间（ISO 8601 日期时间，带时区偏移），由系统写入。
+    pub updated_at: String,
 }
 
 /// 三段式对象，缺一不算故事。

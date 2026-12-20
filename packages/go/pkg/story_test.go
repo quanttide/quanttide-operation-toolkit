@@ -23,7 +23,11 @@ const storyExample = `{
       "when": "我说要上线软件工程课、还没想好衔接",
       "then": "报出软件工程课与「AI 编程」或「生产实习」之间至少一处衔接断层，断层指某个软件工程规范概念在旧课没教、新课也没接上"
     }
-  ]
+  ],
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-20T17:05:00+08:00",
+  "updated_at": "2026-12-20T18:40:00+08:00"
 }`
 
 func TestStoryFromSpecExample(t *testing.T) {
@@ -39,6 +43,9 @@ func TestStoryFromSpecExample(t *testing.T) {
 	}
 	if len(s.Criteria) != 1 || s.Criteria[0].When == "" {
 		t.Fatalf("验收解析不符：%+v", s.Criteria)
+	}
+	if s.CreatedBy == "" || s.UpdatedBy == "" || s.CreatedAt == "" || s.UpdatedAt == "" {
+		t.Fatalf("审计属性解析不全：%+v", s)
 	}
 	if err := s.Validate(); err != nil {
 		t.Fatalf("规格示例应判得过：%v", err)
