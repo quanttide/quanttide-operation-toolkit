@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { validateStory, type Story } from "../src/index.js";
 
-// 取自规格 docs/specification/stories 的示例。
+// 取自规格 docs/specification/users/story.md 的示例。
 const storyExample = `{
   "id": "81f857d4-99df-46c4-977f-16c6e4e0a20f",
   "name": "new-course-diagnosis",
