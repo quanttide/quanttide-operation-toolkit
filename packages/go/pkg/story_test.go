@@ -7,7 +7,7 @@ import (
 	quanttide_operation "github.com/quanttide/quanttide-operation-toolkit/packages/go/pkg"
 )
 
-// storyExample 取自规格 docs/specification/stories 的示例。
+// storyExample 取自规格 docs/specification/users/story.md 的示例。
 const storyExample = `{
   "id": "81f857d4-99df-46c4-977f-16c6e4e0a20f",
   "name": "new-course-diagnosis",

@@ -1,4 +1,4 @@
-// 反馈模型，规格见 quanttide-operation/docs/specification/feedbacks。
+// 反馈模型，规格见 quanttide-operation/docs/specification/users/feedback.md。
 
 package quanttide_operation
 
@@ -7,7 +7,7 @@ package quanttide_operation
 // 内容属性只有 id 与 content 两个——内容每多一个键，就多一处可以背离原话的地方。
 // 四个审计属性只记谁在什么时候动过，不进内容。
 // 加工发生在故事侧：反馈侧只存原话，不做整理、不做归类、不做摘要。
-// 一条反馈对一条故事，靠同名（故事的 name）配对。
+// 反馈与故事经 FeedbackToStory 关联，多对多；关系不写进两端。
 type Feedback struct {
 	// ID 反馈的唯一标识（UUID），生成一次就不再改。
 	ID string `json:"id"`

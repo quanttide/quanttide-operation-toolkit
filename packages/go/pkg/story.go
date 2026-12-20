@@ -1,4 +1,4 @@
-// 用户故事模型，规格见 quanttide-operation/docs/specification/stories。
+// 用户故事模型，规格见 quanttide-operation/docs/specification/users/story.md。
 
 package quanttide_operation
 
@@ -6,12 +6,12 @@ import "fmt"
 
 // Story 用户故事：把一条原始反馈提炼成「谁、要什么、为什么」三段，再附上能判过的验收条件。
 //
-// 是加工品，不是原话；与同名反馈靠 name 配对。规格见 docs/specification/stories。
+// 是加工品，不是原话；与反馈经 FeedbackToStory 关联。规格见 docs/specification/users/story.md。
 type Story struct {
 	// ID 故事的唯一标识（UUID），生成一次就不再改，名字换了它也不换。
 	ID string `json:"id"`
 
-	// Name 故事的 slug，与文件名一致，同时是与同名反馈配对的键。
+	// Name 故事的 slug，与文件名一致。
 	Name string `json:"name"`
 
 	// Label 故事名，短名词短语，用在索引与故事地图的格子里。
