@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- 许可声明统一为 Apache 2.0：README 由 CC BY 4.0 改为 Apache 2.0（包内 LICENSE 原即为 Apache License 2.0）。
+
 ## [0.1.2] - 2026-12-21
 
 - 按 `docs/specification` v0.1.2 实现「反馈—用户故事关联」模型：`FeedbackToStory`（`id`、`feedback_id`、`story_id` 与四个审计属性）。多对多，关系不写进两端，同一对只连一次。
