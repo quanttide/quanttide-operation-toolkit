@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- 按 `docs/specification` v0.1.3 新增「用户故事地图」模型：`StoryMap` / `Journey` / `Placement`（`id`、`journeys[{id,label,parent}]`、`placements[{story_id,journey_id}]` 与四个审计属性）及 `StoryMap.Validate`（UUID、旅程唯一与父子引用、层级不成环、落点引用、同一故事只占一个位置）。
 - 许可统一为 Apache 2.0：新增包内 LICENSE（Apache License 2.0 全文），README 同步。
 
 ## [0.1.2] - 2026-12-21
