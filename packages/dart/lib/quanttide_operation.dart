@@ -4,6 +4,7 @@
 library;
 
 export 'src/feedback.dart';
+export 'src/map.dart';
 export 'src/relation.dart';
 export 'src/story.dart';
 
