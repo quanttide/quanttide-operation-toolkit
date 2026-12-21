@@ -22,7 +22,7 @@ __all__ = [
     "Criterion",
 ]
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 #: 领域英文名
 DOMAIN = "product-operation"
