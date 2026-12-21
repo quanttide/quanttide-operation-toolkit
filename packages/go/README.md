@@ -5,7 +5,7 @@
 ## 安装
 
 ```bash
-go get github.com/quanttide/quanttide-operation-toolkit/packages/go@v0.1.2
+go get github.com/quanttide/quanttide-operation-toolkit/packages/go@v0.1.3
 ```
 
 ## 使用
