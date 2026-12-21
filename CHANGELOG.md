@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-21
+
 - 按 `docs/specification` v0.1.3 为五个语言包新增「用户故事地图」模型 `StoryMap`（`id`、`journeys[{id,label,parent}]`、`placements[{story_id,journey_id}]` 与四个审计属性），并加 `validate` 判 UUID、旅程位置唯一与父子引用、层级不成环、落点引用、同一故事只占一个位置。
 
 - 许可统一为 Apache 2.0：五个语言包的清单、README 与包内 LICENSE 对齐（随本版本发布）。
