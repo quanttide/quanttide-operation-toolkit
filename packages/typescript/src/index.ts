@@ -8,7 +8,7 @@
 export const DOMAIN = "product-operation";
 
 /** 包版本（与 package.json 保持一致）。 */
-export const VERSION = "0.1.2";
+export const VERSION = "0.1.3";
 
 export * from "./feedback.js";
 export * from "./map.js";
