@@ -1,6 +1,13 @@
 import json
 
-from quanttide_operation import Criterion, Feedback, FeedbackToStory, Story, StoryBody
+from quanttide_operation import (
+    Criterion,
+    Feedback,
+    FeedbackToStory,
+    Story,
+    StoryBody,
+    StoryMap,
+)
 
 # 取自规格 docs/specification/users/feedback.md 的示例。
 FEEDBACK_EXAMPLE = """{
@@ -44,6 +51,56 @@ RELATION_EXAMPLE = """{
   "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
   "created_at": "2026-12-20T18:50:00+08:00",
   "updated_at": "2026-12-20T18:50:00+08:00"
+}"""
+
+# 取自规格 docs/specification/users/map.md 的示例。
+MAP_EXAMPLE = """{
+  "id": "8a4c2e6f-1b3d-4a5c-9e7f-2d4b6c8e0a1f",
+  "journeys": [
+    {
+      "id": "b3c1d2e4-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+      "label": "收录反馈",
+      "parent": null
+    },
+    {
+      "id": "c4d2e3f5-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+      "label": "整理故事",
+      "parent": null
+    },
+    {
+      "id": "d5e3f4a6-7b8c-4d9e-8f0a-2b3c4d5e6f70",
+      "label": "配对反馈",
+      "parent": "c4d2e3f5-6a7b-4c8d-9e0f-1a2b3c4d5e6f"
+    },
+    {
+      "id": "e6f4a5b7-8c9d-4e0f-9a1b-3c4d5e6f7081",
+      "label": "组织地图",
+      "parent": null
+    },
+    {
+      "id": "f7a5b6c8-9d0e-4f1a-8b2c-4d5e6f708192",
+      "label": "看产品全貌",
+      "parent": "e6f4a5b7-8c9d-4e0f-9a1b-3c4d5e6f7081"
+    }
+  ],
+  "placements": [
+    {
+      "story_id": "75dd638b-4cc7-489f-b7bf-bb99269665e8",
+      "journey_id": "b3c1d2e4-5f6a-4b7c-8d9e-0f1a2b3c4d5e"
+    },
+    {
+      "story_id": "04c960e3-139b-4b2e-94f8-64400e8af016",
+      "journey_id": "d5e3f4a6-7b8c-4d9e-8f0a-2b3c4d5e6f70"
+    },
+    {
+      "story_id": "1c9799de-0c60-4ae3-9f2e-fab537c82d73",
+      "journey_id": "e6f4a5b7-8c9d-4e0f-9a1b-3c4d5e6f7081"
+    }
+  ],
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-21T18:40:00+08:00",
+  "updated_at": "2026-12-21T18:40:00+08:00"
 }"""
 
 BODY = StoryBody(who="课程负责人", what="诊断断层", why="省去蓝图")
@@ -128,3 +185,83 @@ def test_relation_connects_two_ends_with_audit():
         "created_at",
         "updated_at",
     }
+
+
+def make_map() -> StoryMap:
+    return StoryMap.from_dict(json.loads(MAP_EXAMPLE))
+
+
+def test_map_from_spec_example():
+    story_map = make_map()
+    assert story_map.id == "8a4c2e6f-1b3d-4a5c-9e7f-2d4b6c8e0a1f"
+    assert len(story_map.journeys) == 5
+    assert story_map.journeys[2].parent == story_map.journeys[1].id
+    assert len(story_map.placements) == 3
+    assert story_map.placements[1].journey_id == story_map.journeys[2].id
+    assert story_map.created_at == "2026-12-21T18:40:00+08:00"
+    assert story_map.validate() is None
+
+
+def test_map_shape():
+    story_map = make_map()
+    data = story_map.to_dict()
+    assert set(data) == {
+        "id",
+        "journeys",
+        "placements",
+        "created_by",
+        "updated_by",
+        "created_at",
+        "updated_at",
+    }
+    assert set(data["journeys"][0]) == {"id", "label", "parent"}
+    assert data["journeys"][0]["parent"] is None
+    assert set(data["placements"][0]) == {"story_id", "journey_id"}
+
+
+def test_map_preserves_array_order():
+    story_map = make_map()
+    data = story_map.to_dict()
+    assert [j["label"] for j in data["journeys"]] == [
+        "收录反馈",
+        "整理故事",
+        "配对反馈",
+        "组织地图",
+        "看产品全貌",
+    ]
+    assert [p["story_id"] for p in data["placements"]] == [
+        "75dd638b-4cc7-489f-b7bf-bb99269665e8",
+        "04c960e3-139b-4b2e-94f8-64400e8af016",
+        "1c9799de-0c60-4ae3-9f2e-fab537c82d73",
+    ]
+
+
+def test_map_validate_rejects():
+    invalid_id = make_map()
+    invalid_id.id = "not-a-uuid"
+    assert invalid_id.validate() is not None
+
+    duplicate_journey = make_map()
+    duplicate_journey.journeys[1].id = duplicate_journey.journeys[0].id
+    assert duplicate_journey.validate() is not None
+
+    missing_parent = make_map()
+    missing_parent.journeys[2].parent = "f6a427c9-3590-4908-a7ae-16070646634a"
+    assert missing_parent.validate() is not None
+
+    cycle = make_map()
+    cycle.journeys[0].parent = cycle.journeys[1].id
+    cycle.journeys[1].parent = cycle.journeys[0].id
+    assert cycle.validate() is not None
+
+    missing_journey = make_map()
+    missing_journey.placements[0].journey_id = "missing"
+    assert missing_journey.validate() is not None
+
+    duplicate_story = make_map()
+    duplicate_story.placements[1].story_id = duplicate_story.placements[0].story_id
+    assert duplicate_story.validate() is not None
+
+    invalid_story = make_map()
+    invalid_story.placements[0].story_id = "not-a-uuid"
+    assert invalid_story.validate() is not None

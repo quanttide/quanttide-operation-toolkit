@@ -5,6 +5,7 @@ quanttide-operation — 产品运营工具箱
 """
 
 from .feedback import Feedback
+from .map import Journey, Placement, StoryMap
 from .relation import FeedbackToStory
 from .story import Criterion, Story, StoryBody
 
@@ -13,6 +14,9 @@ __all__ = [
     "__version__",
     "Feedback",
     "FeedbackToStory",
+    "Journey",
+    "Placement",
+    "StoryMap",
     "Story",
     "StoryBody",
     "Criterion",
