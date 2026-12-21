@@ -11,5 +11,6 @@ export const DOMAIN = "product-operation";
 export const VERSION = "0.1.2";
 
 export * from "./feedback.js";
+export * from "./map.js";
 export * from "./relation.js";
 export * from "./story.js";
