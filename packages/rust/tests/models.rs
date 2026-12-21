@@ -1,4 +1,4 @@
-use quanttide_operation::{Criterion, Feedback, FeedbackToStory, Story, StoryBody};
+use quanttide_operation::{Criterion, Feedback, FeedbackToStory, Story, StoryBody, StoryMap};
 
 // 取自规格 docs/specification/users/feedback.md 的示例。
 const FEEDBACK_EXAMPLE: &str = r#"{
@@ -42,6 +42,56 @@ const RELATION_EXAMPLE: &str = r#"{
   "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
   "created_at": "2026-12-20T18:50:00+08:00",
   "updated_at": "2026-12-20T18:50:00+08:00"
+}"#;
+
+// 取自规格 docs/specification/users/map.md 的示例。
+const MAP_EXAMPLE: &str = r#"{
+  "id": "8a4c2e6f-1b3d-4a5c-9e7f-2d4b6c8e0a1f",
+  "journeys": [
+    {
+      "id": "b3c1d2e4-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+      "label": "收录反馈",
+      "parent": null
+    },
+    {
+      "id": "c4d2e3f5-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+      "label": "整理故事",
+      "parent": null
+    },
+    {
+      "id": "d5e3f4a6-7b8c-4d9e-8f0a-2b3c4d5e6f70",
+      "label": "配对反馈",
+      "parent": "c4d2e3f5-6a7b-4c8d-9e0f-1a2b3c4d5e6f"
+    },
+    {
+      "id": "e6f4a5b7-8c9d-4e0f-9a1b-3c4d5e6f7081",
+      "label": "组织地图",
+      "parent": null
+    },
+    {
+      "id": "f7a5b6c8-9d0e-4f1a-8b2c-4d5e6f708192",
+      "label": "看产品全貌",
+      "parent": "e6f4a5b7-8c9d-4e0f-9a1b-3c4d5e6f7081"
+    }
+  ],
+  "placements": [
+    {
+      "story_id": "75dd638b-4cc7-489f-b7bf-bb99269665e8",
+      "journey_id": "b3c1d2e4-5f6a-4b7c-8d9e-0f1a2b3c4d5e"
+    },
+    {
+      "story_id": "04c960e3-139b-4b2e-94f8-64400e8af016",
+      "journey_id": "d5e3f4a6-7b8c-4d9e-8f0a-2b3c4d5e6f70"
+    },
+    {
+      "story_id": "1c9799de-0c60-4ae3-9f2e-fab537c82d73",
+      "journey_id": "e6f4a5b7-8c9d-4e0f-9a1b-3c4d5e6f7081"
+    }
+  ],
+  "created_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "updated_by": "f6a427c9-3590-4908-a7ae-16070646634a",
+  "created_at": "2026-12-21T18:40:00+08:00",
+  "updated_at": "2026-12-21T18:40:00+08:00"
 }"#;
 
 fn body() -> StoryBody {
@@ -186,4 +236,101 @@ fn feedback_to_story_shape() {
     ] {
         assert!(object.contains_key(key), "缺键 {key}");
     }
+}
+
+fn map_example() -> StoryMap {
+    serde_json::from_str(MAP_EXAMPLE).expect("地图示例应能解析")
+}
+
+#[test]
+fn story_map_from_spec_example_validates() {
+    let m = map_example();
+    assert_eq!(m.id, "8a4c2e6f-1b3d-4a5c-9e7f-2d4b6c8e0a1f");
+    assert_eq!(m.journeys.len(), 5);
+    assert_eq!(
+        m.journeys[2].parent.as_deref(),
+        Some(m.journeys[1].id.as_str())
+    );
+    assert_eq!(m.placements.len(), 3);
+    assert_eq!(m.placements[1].journey_id, m.journeys[2].id);
+    assert_eq!(m.created_at, "2026-12-21T18:40:00+08:00");
+    assert!(m.validate().is_ok());
+}
+
+#[test]
+fn story_map_shape() {
+    let m = map_example();
+    let value = serde_json::to_value(&m).expect("序列化应成功");
+    let object = value.as_object().expect("地图应序列化为对象");
+
+    assert_eq!(object.len(), 7, "地图应有内容三键 + 4 个审计属性");
+    for key in [
+        "id",
+        "journeys",
+        "placements",
+        "created_by",
+        "updated_by",
+        "created_at",
+        "updated_at",
+    ] {
+        assert!(object.contains_key(key), "缺键 {key}");
+    }
+
+    let journeys = object["journeys"].as_array().expect("journeys 应为数组");
+    let first_journey = journeys[0].as_object().expect("旅程位置应为对象");
+    assert_eq!(
+        first_journey.len(),
+        3,
+        "旅程位置只有 id、label、parent 三键"
+    );
+    assert!(
+        first_journey["parent"].is_null(),
+        "顶层位置 parent 应为 null"
+    );
+
+    let placements = object["placements"]
+        .as_array()
+        .expect("placements 应为数组");
+    let first_placement = placements[0].as_object().expect("落点应为对象");
+    assert_eq!(
+        first_placement.len(),
+        2,
+        "落点只有 story_id、journey_id 两键"
+    );
+}
+
+#[test]
+fn story_map_validate_rejects() {
+    let mut invalid_id = map_example();
+    invalid_id.id = "not-a-uuid".into();
+    assert!(invalid_id.validate().is_err());
+
+    let mut duplicate_journey = map_example();
+    let first_journey_id = duplicate_journey.journeys[0].id.clone();
+    duplicate_journey.journeys[1].id = first_journey_id;
+    assert!(duplicate_journey.validate().is_err());
+
+    let mut missing_parent = map_example();
+    missing_parent.journeys[2].parent = Some("f6a427c9-3590-4908-a7ae-16070646634a".into());
+    assert!(missing_parent.validate().is_err());
+
+    let mut cycle = map_example();
+    let first_id = cycle.journeys[0].id.clone();
+    let second_id = cycle.journeys[1].id.clone();
+    cycle.journeys[0].parent = Some(second_id);
+    cycle.journeys[1].parent = Some(first_id);
+    assert!(cycle.validate().is_err());
+
+    let mut missing_journey = map_example();
+    missing_journey.placements[0].journey_id = "missing".into();
+    assert!(missing_journey.validate().is_err());
+
+    let mut duplicate_story = map_example();
+    let first_story_id = duplicate_story.placements[0].story_id.clone();
+    duplicate_story.placements[1].story_id = first_story_id;
+    assert!(duplicate_story.validate().is_err());
+
+    let mut invalid_story = map_example();
+    invalid_story.placements[0].story_id = "not-a-uuid".into();
+    assert!(invalid_story.validate().is_err());
 }
